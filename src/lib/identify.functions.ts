@@ -13,7 +13,7 @@ export const identifyArtworkFn = createServerFn({ method: "POST" })
       .parse(d),
   )
   .handler(async ({ data }) => {
-    const key = process.env.ANTHROPIC_API_KEY;
+    const key = process.env.anthropic_new_key || process.env.ANTHROPIC_API_KEY;
     if (!key) throw new Error("AI not configured");
     const visionKey = process.env.VISION_API_KEY || undefined;
     return identifyArtwork(key, visionKey, data.imageBase64, data.mimeType, data.museumContext);
