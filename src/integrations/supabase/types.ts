@@ -33,7 +33,6 @@ export type Database = {
           visit_id: string
           year: string
         }
-        ComputedFields: never
         Insert: {
           artist?: string
           created_at?: string
@@ -80,99 +79,6 @@ export type Database = {
           },
         ]
       }
-      collection_entries: {
-        Row: {
-          category: string
-          created_at: string
-          guest_visit_id: string | null
-          id: string
-          ink: string
-          snapshot: NonNullable<Json>
-          status: string
-          updated_at: string
-          user_id: string
-        }
-        ComputedFields: never
-        Insert: {
-          category?: string
-          created_at?: string
-          guest_visit_id?: string | null
-          id?: string
-          ink?: string
-          snapshot?: NonNullable<Json>
-          status?: string
-          updated_at?: string
-          user_id: string
-        }
-        Update: {
-          category?: string
-          created_at?: string
-          guest_visit_id?: string | null
-          id?: string
-          ink?: string
-          snapshot?: NonNullable<Json>
-          status?: string
-          updated_at?: string
-          user_id?: string
-        }
-        Relationships: []
-      }
-      museum_bookmarks: {
-        Row: {
-          city: string | null
-          country: string | null
-          created_at: string
-          id: string
-          name: string
-          user_id: string
-        }
-        ComputedFields: never
-        Insert: {
-          city?: string | null
-          country?: string | null
-          created_at?: string
-          id?: string
-          name: string
-          user_id: string
-        }
-        Update: {
-          city?: string | null
-          country?: string | null
-          created_at?: string
-          id?: string
-          name?: string
-          user_id?: string
-        }
-        Relationships: []
-      }
-      profiles: {
-        Row: {
-          avatar_path: string | null
-          display_name: string
-          id: string
-          onboarded: boolean
-          preferences: NonNullable<Json>
-          username: string | null
-        }
-        ComputedFields: never
-        Insert: {
-          avatar_path?: string | null
-          display_name?: string
-          id: string
-          onboarded?: boolean
-          preferences?: NonNullable<Json>
-          username?: string | null
-        }
-        Update: {
-          avatar_path?: string | null
-          display_name?: string
-          id?: string
-          onboarded?: boolean
-          preferences?: NonNullable<Json>
-          username?: string | null
-        }
-        Relationships: []
-      }
       visits: {
         Row: {
           city: string | null
@@ -184,7 +90,6 @@ export type Database = {
           session_number: number
           visitor_name: string
         }
-        ComputedFields: never
         Insert: {
           city?: string | null
           country?: string | null
