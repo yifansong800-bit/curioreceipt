@@ -33,7 +33,6 @@ export type Database = {
           visit_id: string
           year: string
         }
-        ComputedFields: never
         Insert: {
           artist?: string
           created_at?: string
@@ -87,19 +86,18 @@ export type Database = {
           guest_visit_id: string | null
           id: string
           ink: string
-          snapshot: NonNullable<Json>
+          snapshot: Json
           status: string
           updated_at: string
           user_id: string
         }
-        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
           guest_visit_id?: string | null
           id?: string
           ink?: string
-          snapshot?: NonNullable<Json>
+          snapshot?: Json
           status?: string
           updated_at?: string
           user_id: string
@@ -110,7 +108,7 @@ export type Database = {
           guest_visit_id?: string | null
           id?: string
           ink?: string
-          snapshot?: NonNullable<Json>
+          snapshot?: Json
           status?: string
           updated_at?: string
           user_id?: string
@@ -126,7 +124,6 @@ export type Database = {
           name: string
           user_id: string
         }
-        ComputedFields: never
         Insert: {
           city?: string | null
           country?: string | null
@@ -151,16 +148,15 @@ export type Database = {
           display_name: string
           id: string
           onboarded: boolean
-          preferences: NonNullable<Json>
+          preferences: Json
           username: string | null
         }
-        ComputedFields: never
         Insert: {
           avatar_path?: string | null
           display_name?: string
           id: string
           onboarded?: boolean
-          preferences?: NonNullable<Json>
+          preferences?: Json
           username?: string | null
         }
         Update: {
@@ -168,7 +164,7 @@ export type Database = {
           display_name?: string
           id?: string
           onboarded?: boolean
-          preferences?: NonNullable<Json>
+          preferences?: Json
           username?: string | null
         }
         Relationships: []
@@ -184,7 +180,6 @@ export type Database = {
           session_number: number
           visitor_name: string
         }
-        ComputedFields: never
         Insert: {
           city?: string | null
           country?: string | null
