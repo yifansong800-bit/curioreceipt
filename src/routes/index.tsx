@@ -216,13 +216,20 @@ function Index() {
             <p className="text-[10px] uppercase tracking-widest" style={{ color: "var(--ink-soft)" }}>
               Built on Lovable by Cassie (Northwestern ’29).
             </p>
-            <p>
+            <p className="flex flex-wrap gap-x-4 gap-y-2">
               <Link
                 to="/privacy"
                 className="text-[10px] uppercase tracking-widest underline"
                 style={{ color: "var(--ink-soft)" }}
               >
                 Privacy Policy
+              </Link>
+              <Link
+                to="/terms"
+                className="text-[10px] uppercase tracking-widest underline"
+                style={{ color: "var(--ink-soft)" }}
+              >
+                Terms and Conditions
               </Link>
             </p>
           </div>

@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BeginRouteImport } from './routes/begin'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VisitVisitIdRouteImport } from './routes/visit.$visitId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -29,6 +30,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VisitVisitIdRoute = VisitVisitIdRouteImport.update({
   id: '/visit/$visitId',
   path: '/visit/$visitId',
@@ -39,12 +45,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/begin': typeof BeginRoute
   '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/visit/$visitId': typeof VisitVisitIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/begin': typeof BeginRoute
   '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/visit/$visitId': typeof VisitVisitIdRoute
 }
 export interface FileRoutesById {
@@ -52,20 +60,22 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/begin': typeof BeginRoute
   '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/visit/$visitId': typeof VisitVisitIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/begin' | '/privacy' | '/visit/$visitId'
+  fullPaths: '/' | '/begin' | '/privacy' | '/terms' | '/visit/$visitId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/begin' | '/privacy' | '/visit/$visitId'
-  id: '__root__' | '/' | '/begin' | '/privacy' | '/visit/$visitId'
+  to: '/' | '/begin' | '/privacy' | '/terms' | '/visit/$visitId'
+  id: '__root__' | '/' | '/begin' | '/privacy' | '/terms' | '/visit/$visitId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BeginRoute: typeof BeginRoute
   PrivacyRoute: typeof PrivacyRoute
+  TermsRoute: typeof TermsRoute
   VisitVisitIdRoute: typeof VisitVisitIdRoute
 }
 
@@ -92,6 +102,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/visit/$visitId': {
       id: '/visit/$visitId'
       path: '/visit/$visitId'
@@ -106,6 +123,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BeginRoute: BeginRoute,
   PrivacyRoute: PrivacyRoute,
+  TermsRoute: TermsRoute,
   VisitVisitIdRoute: VisitVisitIdRoute,
 }
 export const routeTree = rootRouteImport
